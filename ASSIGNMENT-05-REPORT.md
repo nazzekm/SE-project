@@ -6,7 +6,7 @@
 
 ## 1. Baseline and context
 
-This is a small local application with a testable add/list/total behavior. It stores fictional records in JSON and uses only the Python standard library. Baseline commit: `030724f` (`Baseline: tiny expense tracker`). At baseline, `python3 -m unittest discover -s tests -v` ran 2 tests and passed both. The baseline contained a single `app.py` combining command handling, calculation, validation, and file persistence.
+This is a small local application with a testable add/list/total behavior. It stores fictional records in JSON and uses only the Python standard library. Baseline commit: `3d18008` (`Baseline: tiny expense tracker`). At baseline, `python3 -m unittest discover -s tests -v` ran 2 tests and passed both. The baseline contained a single `app.py` combining command handling, calculation, validation, and file persistence.
 
 Repository map: `app.py` (CLI and JSON storage), `tests/test_app.py` (baseline/final unit tests), `README.md` (setup and commands). The final version adds `expenses.py` (pure business rules), `AGENTS.md`, `ACCEPTANCE.md`, and this report. Setup needs Python 3.9+; there are no third-party packages. Run tests with `python3 -m unittest discover -s tests -v`.
 
@@ -21,7 +21,7 @@ The contract is recorded in `ACCEPTANCE.md`:
 5. A failed write before replacement preserves the prior file.
 6. The program remains local, uses fictional data, and needs no third-party package.
 
-The criteria and repository boundaries were committed in `e2f73fc` before the implementation commit `4664452`.
+The criteria and repository boundaries were committed in `43e9d20` before the implementation commit `5ea1359`.
 
 ## 3. Agent instructions and focused design decision
 
@@ -68,7 +68,7 @@ Two minimal mitigations were reviewed and accepted: (1) reject invalid amounts/d
 
 ## 7. Hypothetical background-agent safeguards
 
-- **Isolation:** create a short-lived branch/worktree from `4664452`; use a disposable copy of the fictional JSON fixture.
+- **Isolation:** create a short-lived branch/worktree from `5ea1359`; use a disposable copy of the fictional JSON fixture.
 - **Allowed files:** `app.py`, `expenses.py`, and `tests/` only, unless a human expands scope.
 - **Allowed commands:** Python 3.9+ standard-library commands listed in `AGENTS.md`; no network or package installation.
 - **Limits:** one scoped task, one hour wall time, no parallel writes to the same worktree or fixture.

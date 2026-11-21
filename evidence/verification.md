@@ -2,7 +2,7 @@
 
 ## Baseline
 
-Commit: `030724f` (`Baseline: tiny expense tracker`)
+Commit: `3d18008` (`Baseline: tiny expense tracker`)
 
 Command: `python3 -m unittest discover -s tests -v`
 
@@ -10,7 +10,7 @@ Observed: 2 tests ran, 2 passed, 0 failed (0.003 s).
 
 ## Final
 
-Commit before this evidence file: `4664452` (`Separate expense rules and harden input and persistence`)
+Commit before this evidence file: `5ea1359` (`Separate expense rules and harden input and persistence`)
 
 Commands and observed results:
 
