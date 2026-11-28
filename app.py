@@ -14,7 +14,17 @@ def load_expenses(path):
     records = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(records, list):
         raise ValueError("expense file must contain a JSON list")
-    return records
+    clean_records = []
+    for index, record in enumerate(records, start=1):
+        if not isinstance(record, dict) or "amount" not in record or "description" not in record:
+            raise ValueError(f"expense record {index} must contain amount and description")
+        if not isinstance(record["description"], str):
+            raise ValueError(f"expense record {index} description must be text")
+        try:
+            clean_records.append(make_expense(record["amount"], record["description"]))
+        except (TypeError, ValueError) as error:
+            raise ValueError(f"expense record {index} is invalid: {error}") from error
+    return clean_records
 
 
 def save_expenses(path, expenses):
@@ -59,7 +69,7 @@ def main():
             print("Expense added.")
         elif args.command == "list":
             for expense in expenses:
-                print(f"{float(expense['amount']):.2f} - {expense['description']}")
+                print(f"{expense['amount']} - {expense['description']}")
         elif args.command == "total":
             print(f"{total_expenses(expenses):.2f}")
     except (OSError, ValueError, json.JSONDecodeError) as error:

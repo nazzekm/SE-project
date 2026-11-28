@@ -1,35 +1,32 @@
-# Verification evidence
+# Assignment 06 verification evidence
 
-## Baseline
+Date: 28 November 2026. Runtime used: Python 3.12.14.
 
-Commit: `3d18008` (`Baseline: tiny expense tracker`)
+## Automated checks
 
 Command: `python3 -m unittest discover -s tests -v`
 
-Observed: 2 tests ran, 2 passed, 0 failed (0.003 s).
+Observed: 17 tests ran, 17 passed, 0 failed. This includes six existing tracker tests, the eight shared Assignment 06 cases, and three regression checks for malformed records and decimal display.
 
-## Final
+Command: `python3 -m compileall -q app.py expenses.py tests`
 
-Commit before this evidence file: `5ea1359` (`Separate expense rules and harden input and persistence`)
+Observed: exit 0, no diagnostics.
 
-Commands and observed results:
+## CLI demonstration
 
-- `PYTHONPYCACHEPREFIX='../../work/pycache' python3 -m compileall -q app.py expenses.py tests` — exit 0, no diagnostics.
-- `python3 -m unittest discover -s tests -v` — 6 tests ran, 6 passed, 0 failed (0.002 s).
-- `python3 app.py --help` — exit 0; showed `add`, `list`, and `total` commands.
-
-Manual CLI scenario, using a temporary file outside the repository:
+Using a temporary JSON path and fictional values:
 
 ```text
-python3 app.py add 12.50 lunch --data <temp>/demo.json  -> Expense added. (exit 0)
-python3 app.py add 2.25 bus --data <temp>/demo.json      -> Expense added. (exit 0)
-python3 app.py list --data <temp>/demo.json              -> 12.50 - lunch; 2.25 - bus (exit 0)
-python3 app.py total --data <temp>/demo.json             -> 14.75 (exit 0)
-python3 app.py add -1 bad --data <temp>/demo.json        -> amount must be greater than zero (exit 2)
+app.py add 12.50 lunch  -> Expense added.
+app.py add 2.25 bus     -> Expense added.
+app.py list             -> 12.50 - lunch; 2.25 - bus
+app.py total            -> 14.75
 ```
 
-Failure-preservation test: `test_failed_serialization_preserves_original_file` injects a serialization failure and verifies the prior file contents remain unchanged and no temporary file is left behind.
+## Low-code common cases
 
-## Checks not configured
+The workbook's `Common Tests` sheet recalculated all eight prepared cases. Formula output: T1–T8 = PASS. The preview image in the submission package shows the observed statuses and totals. The workbook was not separately opened in desktop Excel; the formulas were evaluated and inspected in the authoring runtime.
 
-No linter, type checker, build script, CI workflow, pre-commit hook, or dependency scanner is configured. These are gaps, not passed checks. The application has no third-party runtime dependencies.
+## Remaining review limits
+
+No dedicated SAST/DAST/SCA scanner, concurrency test, or penetration test was run. The Python program uses the standard library only. See the report for the security model and outstanding hardening items.
