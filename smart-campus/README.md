@@ -1,24 +1,32 @@
 # Smart Campus Room Availability Checker
 
-Baseline Python rules for fictional room availability, imported from the earlier Smart Campus practice. Times are integer minutes after midnight. The checker evaluates a request without modifying existing bookings.
+Practice #13 adapts the Python checker from the earlier Smart Campus exercise. The change improves feedback for a request longer than 120 minutes; the original booking decisions, fictional bookings, and read-only behavior are preserved.
 
 ## Requirements
 
-Python 3.9 or later. No third-party packages.
+Python 3.9 or later. No third-party packages are needed.
 
-## Run
+## Run the checker
+
+From this directory:
 
 ```sh
 python3 demo.py --start 660 --duration 121 --now 540
 ```
 
-The baseline prints only `Unavailable.` for a rejected request.
+Expected output:
 
-## Tests
+```text
+Unavailable: This request is 121 minutes; the maximum booking length is 120 minutes.
+```
+
+The sample room contains fictional bookings at minutes 600–660 and 900–960. The checker never creates or modifies bookings.
+
+## Run tests
 
 ```sh
 python3 -m unittest -v
 python3 -m compileall -q booking.py demo.py test_booking.py
 ```
 
-The acceptance rules are: future times within 0-1440, duration no more than 120 minutes, unblocked room, and no overlaps. Touching booking endpoints are allowed.
+The test suite keeps the original 13 booking-rule cases and adds four feedback and regression cases, including the 120/121-minute boundary.
